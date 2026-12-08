@@ -1,0 +1,124 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "glassybattery",
+  "title": "GlassyBattery",
+  "description": "The battery of your Mac and every device near it — iPhone, Apple Watch, AirPods, keyboards, mice — from GlassyBattery's command line tool.",
+  "icon": "extension-icon.png",
+  "author": "deckirin",
+  "categories": [
+    "System",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "devices",
+      "title": "Device Batteries",
+      "subtitle": "GlassyBattery",
+      "description": "Search the battery of every device GlassyBattery has found.",
+      "mode": "view",
+      "keywords": [
+        "battery",
+        "airpods",
+        "iphone",
+        "watch",
+        "charge"
+      ]
+    },
+    {
+      "name": "menu-bar",
+      "title": "Battery in Menu Bar",
+      "subtitle": "GlassyBattery",
+      "description": "Keep the lowest battery, or one device's, in the menu bar.",
+      "mode": "menu-bar",
+      "interval": "1m",
+      "preferences": [
+        {
+          "name": "menuBarDevice",
+          "type": "textfield",
+          "required": false,
+          "title": "Device",
+          "placeholder": "Lowest battery",
+          "description": "The name of the device to show, as GlassyBattery lists it. Leave empty for whichever device on battery is lowest."
+        },
+        {
+          "name": "showName",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Title",
+          "label": "Show the device's name",
+          "description": "Show the device's name beside its level."
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "cliPath",
+      "type": "textfield",
+      "required": false,
+      "title": "Command Line Tool",
+      "placeholder": "Found automatically",
+      "description": "Path to glassybattery. Leave empty to use /usr/local/bin/glassybattery, or the one inside GlassyBattery.app."
+    },
+    {
+      "name": "includeNearcast",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "title": "Nearcast",
+      "label": "Include devices other Macs share",
+      "description": "Add the devices other Macs on your network share through GlassyBattery's Nearcast."
+    },
+    {
+      "name": "lowThreshold",
+      "type": "dropdown",
+      "required": false,
+      "default": "20",
+      "title": "Low Battery",
+      "description": "Below this level a device counts as low.",
+      "data": [
+        {
+          "title": "10%",
+          "value": "10"
+        },
+        {
+          "title": "20%",
+          "value": "20"
+        },
+        {
+          "title": "30%",
+          "value": "30"
+        },
+        {
+          "title": "40%",
+          "value": "40"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.15.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
