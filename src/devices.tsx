@@ -127,7 +127,7 @@ function ErrorView({ error, refresh }: { error: Error; refresh: ReactNode }) {
           <ActionPanel>
             <Action.OpenInBrowser
               title="Download GlassyBattery"
-              url="https://github.com/DecKirin/GlassyBattery/releases/latest"
+              url="https://github.com/D3cWork/GlassyBattery/releases/latest"
             />
             <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
             {refresh}

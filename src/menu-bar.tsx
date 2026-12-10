@@ -51,7 +51,7 @@ export default function Command() {
         <MenuBarExtra.Item
           title={error instanceof CliNotFoundError ? "GlassyBattery isn't installed" : "Couldn't read the batteries"}
           icon={Icon.Warning}
-          onAction={() => open("https://github.com/DecKirin/GlassyBattery/releases/latest")}
+          onAction={() => open("https://github.com/D3cWork/GlassyBattery/releases/latest")}
         />
       )}
       {menuBarDevice?.trim() && !shown && devices.length > 0 && (
