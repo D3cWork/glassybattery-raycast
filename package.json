@@ -82,7 +82,7 @@
           ]
         },
         {
-          "name": "variant",
+          "name": "style",
           "type": "dropdown",
           "required": false,
           "default": "rows",

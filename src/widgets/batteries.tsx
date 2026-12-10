@@ -82,8 +82,9 @@ function itemActions(row: Row) {
 }
 
 export default function Batteries() {
-  const { order: how, variant, shortNames } = getPreferenceValues<Preferences.Widgets.Batteries>();
-  const style: Style = (["rows", "tiles", "ring", "dial"] as const).find((s) => s === variant) ?? "rows";
+  // "style" was "variant" when rings were the only style; the new name starts everyone on the compact list.
+  const { order: how, style: chosen, shortNames } = getPreferenceValues<Preferences.Widgets.Batteries>();
+  const style: Style = (["rows", "tiles", "ring", "dial"] as const).find((s) => s === chosen) ?? "rows";
   const { data, isLoading, error, revalidate } = useCachedPromise(readDevices, [], { keepPreviousData: true });
 
   useEffect(() => {
