@@ -1,5 +1,10 @@
 # GlassyBattery Changelog
 
+## [Device Batteries Widget] - {PR_MERGE_DATE}
+
+- A root-search widget with every device's battery, the lowest first: a compact list by default (a line each, up to three columns), or tiles, rings or dials.
+- A set of AirPods is one entry, at its lowest part's level, with each part's level beside it.
+
 ## [Initial Version] - {PR_MERGE_DATE}
 
 - Device Batteries: search every device's battery, filter to low or charging, copy levels, open GlassyBattery's panel.
