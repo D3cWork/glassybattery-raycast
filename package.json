@@ -60,7 +60,7 @@
     {
       "name": "batteries",
       "title": "Device Batteries",
-      "description": "A ring for each device's battery, the lowest first, colored as it runs low.",
+      "description": "Every device's battery at a glance, the lowest first: a compact list, tiles, rings or dials.",
       "interval": "5m",
       "preferences": [
         {
@@ -85,10 +85,18 @@
           "name": "variant",
           "type": "dropdown",
           "required": false,
-          "default": "ring",
+          "default": "rows",
           "title": "Style",
-          "description": "Rings show each device's icon; dials fit more on a small card.",
+          "description": "Compact List fits the most devices, a line each and up to three columns. Rings and dials show one to four.",
           "data": [
+            {
+              "title": "Compact List",
+              "value": "rows"
+            },
+            {
+              "title": "Tiles",
+              "value": "tiles"
+            },
             {
               "title": "Rings",
               "value": "ring"
@@ -98,6 +106,15 @@
               "value": "dial"
             }
           ]
+        },
+        {
+          "name": "shortNames",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Names",
+          "label": "Leave out the owner's name",
+          "description": "Show “Xiding’s iPhone” as “iPhone”, to fit more on the card."
         }
       ]
     }
