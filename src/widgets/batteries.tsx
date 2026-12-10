@@ -94,9 +94,15 @@ export default function Batteries() {
 
   const rows = order(toGauges(data ?? []), how).map((g) => toRow(g, shortNames ?? true));
   const empty = rows.length === 0 && <EmptyState error={error} isLoading={isLoading} />;
+  const missing = error instanceof CliNotFoundError && !error.configured;
   const actions = (
     <ActionPanel>
-      <Action title="Show Device Batteries" icon={Icon.List} onAction={openList} />
+      {/* Installing takes longer than a widget action may run, so the list command does it. */}
+      <Action
+        title={missing ? "Install GlassyBattery…" : "Show Device Batteries"}
+        icon={missing ? Icon.Download : Icon.List}
+        onAction={openList}
+      />
       <Action.Open title="Show GlassyBattery Panel" target="glassybattery://dropdown" icon={Icon.AppWindow} />
       <Action title="Refresh" icon={Icon.ArrowClockwise} onAction={revalidate} />
     </ActionPanel>
@@ -156,9 +162,7 @@ function EmptyState({ error, isLoading }: { error?: Error; isLoading: boolean })
     return (
       <Widget.EmptyState
         title={error.configured ? "Command not found" : "GlassyBattery isn't installed"}
-        subtitle={
-          error.configured ? `Nothing can run at ${error.configured}` : "Install GlassyBattery and open it once"
-        }
+        subtitle={error.configured ? `Nothing can run at ${error.configured}` : "Click to install it"}
       />
     );
   }

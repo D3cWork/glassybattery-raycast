@@ -49,9 +49,9 @@ export default function Command() {
     <MenuBarExtra icon={icon} title={title} tooltip={tooltip} isLoading={isLoading}>
       {error && (
         <MenuBarExtra.Item
-          title={error instanceof CliNotFoundError ? "GlassyBattery isn't installed" : "Couldn't read the batteries"}
-          icon={Icon.Warning}
-          onAction={() => open("https://github.com/D3cWork/GlassyBattery/releases/latest")}
+          title={error instanceof CliNotFoundError ? "Install GlassyBattery…" : "Couldn't read the batteries"}
+          icon={error instanceof CliNotFoundError ? Icon.Download : Icon.Warning}
+          onAction={openList}
         />
       )}
       {menuBarDevice?.trim() && !shown && devices.length > 0 && (
