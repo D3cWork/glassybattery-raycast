@@ -1,6 +1,6 @@
 # GlassyBattery for Raycast
 
-The battery of your Mac and every device near it — iPhone, iPad, Apple Watch, AirPods, Magic Keyboard / Mouse / Trackpad, third-party Bluetooth devices, and anything apps add through BatteryBridge — in Raycast, from [GlassyBattery](https://github.com/DecKirin/GlassyBattery)'s command line tool.
+The battery of your Mac and every device near it — iPhone, iPad, Apple Watch, AirPods, Magic Keyboard / Mouse / Trackpad, third-party Bluetooth devices, and anything apps add through BatteryBridge — in Raycast, from [GlassyBattery](https://github.com/D3cWork/GlassyBattery)'s command line tool.
 
 ## Commands
 
@@ -18,7 +18,7 @@ Search every device GlassyBattery has found: its level, whether it's charging, o
 Keeps the lowest battery of any device running on battery in the menu bar, red once it's low — or one device you name in the command's preferences. Its menu lists every device, the low ones first. Run the command once to turn it on; it refreshes every minute.
 
 ## Requirements
-[GlassyBattery](https://github.com/DecKirin/GlassyBattery/releases/latest) installed and opened once. The extension runs its `glassybattery` command: the one installed from GlassyBattery's Preferences → General → Command Line Tool, or, if that isn't installed, the copy inside `GlassyBattery.app`. Running it starts GlassyBattery if it isn't running.
+[GlassyBattery](https://github.com/D3cWork/GlassyBattery/releases/latest) installed and opened once. The extension runs its `glassybattery` command: the one installed from GlassyBattery's Preferences → General → Command Line Tool, or, if that isn't installed, the copy inside `GlassyBattery.app`. Running it starts GlassyBattery if it isn't running.
 
 GlassyBattery 1.17 and later tell the extension each device's kind, so it draws the right icon (a mouse, a keyboard, a router) and tells "charging" from "on power". Earlier versions work too, with icons guessed from device names.
 
