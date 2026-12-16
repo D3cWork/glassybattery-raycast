@@ -23,9 +23,14 @@ A card in Raycast's root search with every device's battery, the lowest first. B
 Add it from Raycast's **Manage Widgets** (Raycast 2.16 or later). Its settings pick the style (compact list, tiles, rings or dials), the order (lowest first, or GlassyBattery's own) and whether to leave out owners' names.
 
 ## Requirements
-[GlassyBattery](https://github.com/D3cWork/GlassyBattery/releases/latest) installed and opened once. The extension runs its `glassybattery` command: the one installed from GlassyBattery's Preferences → General → Command Line Tool, or, if that isn't installed, the copy inside `GlassyBattery.app`. Running it starts GlassyBattery if it isn't running.
+The extension reads the batteries [GlassyBattery](https://github.com/D3cWork/GlassyBattery) finds. If it isn't installed, **Device Batteries** offers to install it — or click the widget, or *Install GlassyBattery…* in the menu bar command:
 
-GlassyBattery 1.17 and later tell the extension each device's kind, so it draws the right icon (a mouse, a keyboard, a router) and tells "charging" from "on power". Earlier versions work too, with icons guessed from device names.
+- **Install GlassyBattery** — the whole app, in your menu bar, with its own panel, widgets and alerts.
+- **Install Command Line Only** — the same app, running in the background with no Dock or menu bar icon, plus the `glassybattery` command in `/usr/local/bin` for your terminal (macOS asks for an administrator's password; skip it and the extension still works). The command can't stand alone: it reports what the running app finds. To see the app's settings, open GlassyBattery from Applications again.
+
+Either way the extension downloads the latest release from GitHub, checks it against the checksum GitHub published, checks the app inside is GlassyBattery and its signature holds, and copies it to `/Applications` (or `~/Applications` without an administrator account). GlassyBattery's builds are ad-hoc signed, not notarized, so the install clears the download quarantine, as its release notes ask. You can also [download it yourself](https://github.com/D3cWork/GlassyBattery/releases/latest).
+
+The extension runs `/usr/local/bin/glassybattery` when it's there, or the copy inside `GlassyBattery.app`; running it starts GlassyBattery if it isn't running. Device Batteries can add the terminal command later too: *Add Glassybattery Command to Terminal*. GlassyBattery 1.17 and later tell the extension each device's kind, for the right icon and "charging" vs. "on power"; earlier versions work, with icons guessed from names.
 
 ## Preferences
 

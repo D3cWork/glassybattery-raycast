@@ -1,7 +1,20 @@
-import { Action, ActionPanel, Color, Icon, Keyboard, List, openExtensionPreferences } from "@raycast/api";
+import {
+  Action,
+  ActionPanel,
+  Color,
+  Icon,
+  Keyboard,
+  List,
+  open,
+  openExtensionPreferences,
+  showToast,
+  Toast,
+} from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
+import { existsSync } from "node:fs";
 import { ReactNode, useState } from "react";
-import { CliNotFoundError, Device, isCharging, lowThreshold, powerLabel, readDevices } from "./glassybattery";
+import { CliNotFoundError, Device, findCli, isCharging, lowThreshold, powerLabel, readDevices } from "./glassybattery";
+import { CLI_LINK, InstallMode, installGlassyBattery, linkCommand, RELEASES_URL } from "./install";
 import { batteryIcon, deviceIcon, levelColor } from "./icons";
 
 type Filter = "all" | "low" | "charging";
@@ -43,7 +56,7 @@ export default function Command() {
       }
     >
       {error ? (
-        <ErrorView error={error} refresh={refresh} />
+        <ErrorView error={error} refresh={refresh} revalidate={revalidate} />
       ) : (
         <>
           {!isLoading && shown.length === 0 && (
@@ -105,6 +118,9 @@ function DeviceItem({ device: d, refresh, summary }: { device: Device; refresh: 
             icon={Icon.AppWindow}
             shortcut={Keyboard.Shortcut.Common.Open}
           />
+          {!existsSync(CLI_LINK) && (
+            <Action title="Add Glassybattery Command to Terminal" icon={Icon.Terminal} onAction={addCommand} />
+          )}
           <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
         </ActionPanel>
       }
@@ -112,7 +128,48 @@ function DeviceItem({ device: d, refresh, summary }: { device: Device; refresh: 
   );
 }
 
-function ErrorView({ error, refresh }: { error: Error; refresh: ReactNode }) {
+/** Links /usr/local/bin/glassybattery to the copy inside the app, after an administrator's password. */
+async function addCommand() {
+  const app = findCli().replace(/\/Contents\/Resources\/abt$/, "");
+  if (!app.endsWith(".app")) {
+    await showToast({ style: Toast.Style.Success, title: "The glassybattery command is already installed" });
+    return;
+  }
+  const linked = await linkCommand(app);
+  await showToast(
+    linked
+      ? { style: Toast.Style.Success, title: "Added glassybattery", message: `Run it in your terminal: ${CLI_LINK}` }
+      : { style: Toast.Style.Failure, title: "The glassybattery command wasn't added" },
+  );
+}
+
+const installedMessage: Record<InstallMode, string> = {
+  app: "It's in your menu bar.",
+  cli: "It runs in the background, with no Dock or menu bar icon. Open it again from Applications for its settings.",
+};
+
+/** Installs GlassyBattery, showing each step in a toast, and refreshes the list once it's running. */
+async function install(mode: InstallMode, revalidate: () => void) {
+  const toast = await showToast({ style: Toast.Style.Animated, title: "Installing GlassyBattery…" });
+  try {
+    const result = await installGlassyBattery({ mode, progress: (text) => (toast.title = text) });
+    toast.style = Toast.Style.Success;
+    toast.title = `GlassyBattery ${result.version} installed`;
+    toast.message =
+      mode === "cli" && result.linked === false
+        ? `${installedMessage.cli} The glassybattery command wasn't added; the extension doesn't need it.`
+        : installedMessage[mode];
+    // A freshly started app has only just begun looking for devices: read again as it finds them.
+    for (const delay of [2_000, 8_000, 20_000]) setTimeout(revalidate, delay);
+  } catch (e) {
+    toast.style = Toast.Style.Failure;
+    toast.title = "Couldn't install GlassyBattery";
+    toast.message = e instanceof Error ? e.message : String(e);
+    toast.primaryAction = { title: "Download from GitHub", onAction: () => open(RELEASES_URL) };
+  }
+}
+
+function ErrorView({ error, refresh, revalidate }: { error: Error; refresh: ReactNode; revalidate: () => void }) {
   if (error instanceof CliNotFoundError) {
     return (
       <List.EmptyView
@@ -121,14 +178,25 @@ function ErrorView({ error, refresh }: { error: Error; refresh: ReactNode }) {
         description={
           error.configured
             ? `Nothing can run at ${error.configured}. Fix the path in the extension's preferences, or clear it to find GlassyBattery automatically.`
-            : "Install GlassyBattery, then open it once. The extension reads its command line tool."
+            : "The extension reads the batteries GlassyBattery finds. Install the app, or only its command line: the same app running in the background, with no Dock or menu bar icon."
         }
         actions={
           <ActionPanel>
-            <Action.OpenInBrowser
-              title="Download GlassyBattery"
-              url="https://github.com/D3cWork/GlassyBattery/releases/latest"
-            />
+            {!error.configured && (
+              <>
+                <Action
+                  title="Install GlassyBattery"
+                  icon={Icon.Download}
+                  onAction={() => install("app", revalidate)}
+                />
+                <Action
+                  title="Install Command Line Only"
+                  icon={Icon.Terminal}
+                  onAction={() => install("cli", revalidate)}
+                />
+              </>
+            )}
+            <Action.OpenInBrowser title="Download from GitHub" url={RELEASES_URL} />
             <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
             {refresh}
           </ActionPanel>
